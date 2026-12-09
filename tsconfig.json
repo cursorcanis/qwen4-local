@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    /* ---------------------------------------------------------------
+     * OUTPUT SETTINGS
+     * Where compiled JavaScript goes, and what JS version to target.
+     * "ES2022" is modern enough that we get native class fields,
+     * top-level await support in Node, etc.
+     * ------------------------------------------------------------- */
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "rootDir": "src",
+
+    /* ---------------------------------------------------------------
+     * TYPE-CHECKING SETTINGS ("strict" turns on ~all safety checks)
+     * This is the single most important setting in a tsconfig.
+     * It forces you to handle `null`/`undefined` explicitly, which is
+     * where most real-world JavaScript bugs come from.
+     * ------------------------------------------------------------- */
+    "strict": true,
+
+    /* Extra strictness flags that go beyond plain "strict".
+     * Each one closes a specific loophole: */
+    "noUncheckedIndexedAccess": true, // arr[0] is `T | undefined`, not `T`
+    "exactOptionalPropertyTypes": true, // { a?: string } rejects `{ a: undefined }`
+    "noImplicitOverride": true, // subclasses must write `override` on purpose
+    "noFallthroughCasesInSwitch": true, // switch cases can't silently leak into each other
+    "noUnusedLocals": true, // unused variables become errors (keeps code clean)
+    "noUnusedParameters": true, // unused function params become errors
+
+    /* ---------------------------------------------------------------
+     * INTEROP / QUALITY-OF-LIFE SETTINGS
+     * ------------------------------------------------------------- */
+    "esModuleInterop": true, // lets you `import fs from "node:fs"` naturally
+    "forceConsistentCasingInFileNames": true, // catches macOS/Windows case bugs
+    "skipLibCheck": true, // don't type-check third-party .d.ts files (faster builds)
+    "resolveJsonModule": true, // allows `import data from "./x.json"`
+    "declaration": true, // emit .d.ts files so others can consume your types
+    "sourceMap": true, // lets debuggers map compiled JS back to TS source
+
+    /* ---------------------------------------------------------------
+     * PATH ALIASES
+     * Instead of writing "../../../core/result" we write "@/core/result".
+     * The baseUrl + paths combo tells the TypeScript compiler how to
+     * resolve those shortcuts. (tsx honours them too.)
+     * ------------------------------------------------------------- */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
+    /* Experimental decorators are used by NestJS/Angular/TypeORM.
+     * We demonstrate one in src/patterns/decorators.ts */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+
+  /* Only compile our own source folder; ignore node_modules etc. */
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
