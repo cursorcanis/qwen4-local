@@ -114,7 +114,7 @@ export type SyncVersion<T extends (...args: any[]) => any> = (
  * ============================================================================
  *
  * You can build a type out of a string pattern, including unions.
- * Here `Route` becomes one of exactly four possible strings, derived from the
+ * Here `Route` becomes one of exactly twelve possible strings, derived from the
  * union of methods and resources. TypeScript will reject any other spelling.
  * ------------------------------------------------------------------------- */
 type HttpVerb = "GET" | "POST" | "PUT" | "DELETE";
@@ -147,7 +147,7 @@ export interface User {
  *
  * This is far better than using loose strings like "admin" | "Admin" | "ADMIN",
  * because the compiler catches typos. It's also the foundation of the
- * discriminated unions we use in patterns/guards.ts.
+ * discriminated unions used throughout (see core/result.ts and index.ts).
  */
 export type Role = "admin" | "editor" | "viewer";
 

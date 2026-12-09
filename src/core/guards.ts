@@ -76,8 +76,6 @@ export const isPlainObject = (value: unknown): value is Record<string, unknown> 
  * This is composition: small validators combine into bigger ones, which is how
  * Zod's `.object({ ... })` works under the hood.
  * ------------------------------------------------------------------------- */
-type FieldValidators = Record<string, (value: unknown) => Result<unknown, string>>;
-
 export const objectSchema = <T extends Record<string, unknown>>(
   validators: { [K in keyof T]: (value: unknown) => Result<T[K], string> },
 ): Schema<T> => ({
